@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import PageBackground from "@/components/PageBackground";
+import PageLoading from "@/components/PageLoading";
 import Parallax from "@/components/Parallax";
 
 const FEATURES = [
@@ -14,6 +15,14 @@ const FEATURES = [
 ];
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <LoginContent />
+    </Suspense>
+  );
+}
+
+function LoginContent() {
   const [role, setRole] = useState<"siswa" | "admin">("siswa");
   const [showPassword, setShowPassword] = useState(false);
   const [nisn, setNisn] = useState("");

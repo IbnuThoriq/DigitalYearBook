@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -77,22 +76,6 @@ function SakuraDivider() {
       <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#e2c7b3] to-[#e2c7b3]" />
       <span className="font-mincho text-sm text-[#c84a5b]">✿</span>
       <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#e2c7b3] to-[#e2c7b3]" />
-    </div>
-  );
-}
-
-function DetailProfilSkeleton() {
-  return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#fdf6ec] font-body-md text-[#4a3732]">
-      <PageBackground variant="washi" />
-      <div className="relative z-10 flex flex-col items-center gap-3">
-        <span className="material-symbols-outlined animate-pulse text-4xl text-[#c84a5b]">
-          local_florist
-        </span>
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#b5766a]">
-          Memuat profil
-        </span>
-      </div>
     </div>
   );
 }
@@ -262,9 +245,5 @@ export default function DetailProfilPage({
 }: {
   params: Promise<{ nisn: string }>;
 }) {
-  return (
-    <Suspense fallback={<DetailProfilSkeleton />}>
-      <DetailProfilContent params={params} />
-    </Suspense>
-  );
+  return <DetailProfilContent params={params} />;
 }

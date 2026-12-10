@@ -1,6 +1,6 @@
 import PageBackground from "@/components/PageBackground";
 
-export default function Loading() {
+export default function PageLoading() {
   return (
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#fdf6ec] font-body-md text-[#4a3732] antialiased">
       <PageBackground variant="washi" petals={false} />

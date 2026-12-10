@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { MotionConfig } from "motion/react";
 import PageCurtain from "@/components/PageCurtain";
@@ -60,9 +59,7 @@ export default function RootLayout({
       <body>
         <MotionConfig reducedMotion="user">
           <ScrollProgress />
-          <Suspense fallback={children}>
-            <PageCurtain>{children}</PageCurtain>
-          </Suspense>
+          <PageCurtain>{children}</PageCurtain>
         </MotionConfig>
       </body>
     </html>

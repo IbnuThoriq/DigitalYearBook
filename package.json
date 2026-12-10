@@ -6,9 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:generate": "node --env-file=.env.local ./node_modules/prisma/build/index.js generate",
+    "db:migrate": "node --env-file=.env.local ./node_modules/prisma/build/index.js migrate deploy",
+    "db:deploy": "node --env-file=.env.local ./node_modules/prisma/build/index.js migrate deploy",
+    "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:studio": "node --env-file=.env.local ./node_modules/prisma/build/index.js studio"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "motion": "^15.0.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -20,7 +29,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "prisma": "^6.19.3",
+    "supabase": "^3.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

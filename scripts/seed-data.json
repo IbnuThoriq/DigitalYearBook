@@ -1,0 +1,595 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Ibnu Thoriq Al Ghifari",
+      "nisn": "202343502006",
+      "instagramUrl": "https://www.instagram.com/ibnu.thoriq/",
+      "portfolioUrl": "https://example.com/portofolio/ibnu-thoriq",
+      "classGroup": "R71",
+      "major": "Teknik Informatika",
+      "role": "Web Developer | UI / UX Designer ",
+      "quote": "“Melangkah maju seperti kelopak bunga yang menari bersama angin; setiap detik perpisahan adalah bibit permulaan.”",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ"
+    },
+    {
+      "id": 2,
+      "name": "Fadilah Pasha Pra Dahlan",
+      "nisn": "202343502007",
+      "instagramUrl": "https://www.instagram.com/fadilah.pasha/",
+      "portfolioUrl": "https://example.com/portofolio/fadilah-pasha",
+      "classGroup": "R71",
+      "major": "Teknik Informatika",
+      "role": "Back End Engineer",
+      "quote": "“Lapangan mungkin kosong saat sore usai, namun gema tawa dan derap langkah kita tinggal selamanya di lorong ini.”",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg"
+    },
+    {
+      "id": 3,
+      "name": "Fikri A Kurniawan",
+      "nisn": "202343502008",
+      "instagramUrl": "https://www.instagram.com/fikri.kurniawan/",
+      "portfolioUrl": "https://example.com/portofolio/fikri-kurniawan",
+      "classGroup": "R71",
+      "major": "Teknik Informatika",
+      "role": "System Analyst",
+      "quote": "“Tinta catatan kita mengering di halaman ini, namun kisah persahabatan kita baru saja meretas babak pertamanya.”",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM"
+    },
+    {
+      "id": 4,
+      "name": "Akmal Auzar",
+      "nisn": "202343502009",
+      "instagramUrl": "https://www.instagram.com/akmal.auzar/",
+      "portfolioUrl": "https://example.com/portofolio/akmal-auzar",
+      "classGroup": "R71",
+      "major": "Teknik Informatika",
+      "role": "Vibe Coders | Software Developer",
+      "quote": "“Ichi-go ichi-e (一期一会). Satu momen, satu pertemuan yang tak terulang. Terima kasih telah menjadi kenangan paling hangat.”",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c"
+    },
+    {
+      "id": 5,
+      "name": "Muhammad Priya",
+      "nisn": "202343502010",
+      "instagramUrl": "https://www.instagram.com/muhammad.priya/",
+      "portfolioUrl": "https://example.com/portofolio/muhammad-priya",
+      "classGroup": "R71",
+      "major": "Teknik Informatika",
+      "role": "No Role",
+      "quote": "“Kanvas sekolah ini telah diisi oleh warna-warna persahabatan yang tidak akan pernah pudar oleh waktu.”",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA"
+    }
+  ],
+  "albums": [
+    {
+      "id": "wisuda-angkatan-xxiv",
+      "title": "Wisuda Angkatan XXIV",
+      "jp": "卒業式",
+      "category": "Wisuda",
+      "date": "22 November 2025",
+      "dateISO": "2025-11-22",
+      "location": "Gedung Serbaguna Sakura",
+      "description": "Barisan toga, kelopak yang jatuh, dan pelukan terakhir sebelum langkah baru dimulai. Satu album untuk seluruh perjalanan tiga tahun kita.",
+      "cover": "/images/japanese-school.png",
+      "photoCount": 128,
+      "photos": [
+        {
+          "src": "/images/japanese-school.png",
+          "caption": "Barisan wisudawan di halaman sekolah"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA",
+          "caption": "Pelukan hangat setelah prosesi"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM",
+          "caption": "Toga dan senyum terakhir"
+        },
+        {
+          "src": "/images/sakura.png",
+          "caption": "Kelopak sakura di hari kelulusan"
+        }
+      ],
+      "contributorIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "featured": true
+    },
+    {
+      "id": "class-meeting-sore-itu",
+      "title": "Class Meeting Sore Itu",
+      "jp": "運動会",
+      "category": "Olahraga",
+      "date": "18 Oktober 2025",
+      "dateISO": "2025-10-18",
+      "location": "Lapangan Utama Sekolah",
+      "description": "Sorak sorai, keringat, dan tawa yang pecah di garis akhir. Class meeting terakhir yang tak akan pernah kita ulang.",
+      "cover": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+      "photoCount": 76,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+          "caption": "Garis start kelas R71"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c",
+          "caption": "Selebrasi setelah pertandingan"
+        },
+        {
+          "src": "/images/japanese-school.png",
+          "caption": "Lapangan penuh warna tim"
+        }
+      ],
+      "contributorIds": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "study-tour-bangka",
+      "title": "Study Tour Bangka",
+      "jp": "遠足",
+      "category": "Perjalanan",
+      "date": "12 September 2025",
+      "dateISO": "2025-09-12",
+      "location": "Pantai Parai Tenggiri",
+      "description": "Tiga hari, satu bus, dan seribu cerita. Dari pasir pantai sampai obrolan tengah malam di penginapan.",
+      "cover": "/images/sakura.png",
+      "photoCount": 154,
+      "photos": [
+        {
+          "src": "/images/sakura.png",
+          "caption": "Senja di Pantai Parai Tenggiri"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+          "caption": "Jeda perjalanan di tepi pantai"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+          "caption": "Kebersamaan di hari kedua"
+        }
+      ],
+      "contributorIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "malam-penganugerahan",
+      "title": "Malam Penganugerahan",
+      "jp": "授賞式",
+      "category": "Seni",
+      "date": "23 Agustus 2025",
+      "dateISO": "2025-08-23",
+      "location": "Aula Utama Sekolah",
+      "description": "Panggung berlapis cahaya, penghargaan untuk kerja keras, dan tepuk tangan yang hangat untuk setiap pencapaian.",
+      "cover": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM",
+      "photoCount": 62,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM",
+          "caption": "Penerima penghargaan angkatan"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA",
+          "caption": "Malam penuh apresiasi"
+        },
+        {
+          "src": "/images/sakura.png",
+          "caption": "Dekorasi panggung aula"
+        }
+      ],
+      "contributorIds": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "pentas-seni-budaya",
+      "title": "Pentas Seni & Budaya",
+      "jp": "文化祭",
+      "category": "Seni",
+      "date": "17 Juli 2025",
+      "dateISO": "2025-07-17",
+      "location": "Panggung Terbuka",
+      "description": "Tari, musik, dan drama kolaborasi antar kelas. Panggung yang membuktikan bahwa kita bukan hanya tim kelas, tapi keluarga.",
+      "cover": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c",
+      "photoCount": 98,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c",
+          "caption": "Penampilan musik akustik"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+          "caption": "Persiapan di balik panggung"
+        },
+        {
+          "src": "/images/japanese-school.png",
+          "caption": "Panggung terbuka penuh penonton"
+        }
+      ],
+      "contributorIds": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "bakti-sosial-sukamaju",
+      "title": "Bakti Sosial Desa Sukamaju",
+      "jp": "奉仕活動",
+      "category": "Sosial",
+      "date": "9 Juni 2025",
+      "dateISO": "2025-06-09",
+      "location": "Desa Sukamaju",
+      "description": "Membawa bantuan, belajar mendengar, dan pulang dengan hati yang lebih penuh. Kegiatan kecil yang meninggalkan jejak besar.",
+      "cover": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA",
+      "photoCount": 54,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA",
+          "caption": "Penyerahan bantuan warga desa"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c",
+          "caption": "Kerja bakti bersama"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+          "caption": "Senyum warga Sukamaju"
+        }
+      ],
+      "contributorIds": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ujian-praktik-kejuruan",
+      "title": "Ujian Praktik Kejuruan",
+      "jp": "実習試験",
+      "category": "Akademik",
+      "date": "14 Mei 2025",
+      "dateISO": "2025-05-14",
+      "location": "Laboratorium Teknik Informatika",
+      "description": "Malam-malam panjang menyusun kode dan presentasi berakhir di satu ruang lab. Bukti bahwa proses tidak pernah mengkhianati hasil.",
+      "cover": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+      "photoCount": 41,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+          "caption": "Presentasi proyek akhir"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM",
+          "caption": "Sesi tanya jawab penguji"
+        },
+        {
+          "src": "/images/japanese-school.png",
+          "caption": "Laboratorium tempat kami belajar"
+        }
+      ],
+      "contributorIds": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "makrab-inagurasi",
+      "title": "Makrab & Inagurasi",
+      "jp": "交流会",
+      "category": "Sosial",
+      "date": "27 Maret 2025",
+      "dateISO": "2025-03-27",
+      "location": "Villa Puncak Hijau",
+      "description": "Api unggun, gitar akustik, dan perkenalan yang berubah menjadi persahabatan. Awal dari semua cerita yang kini kita arsipkan.",
+      "cover": "/images/japanese-school.png",
+      "photoCount": 87,
+      "photos": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+          "caption": "Malam keakraban di api unggun"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+          "caption": "Foto bersama seluruh angkatan"
+        },
+        {
+          "src": "/images/sakura.png",
+          "caption": "Pagi pertama setelah makrab"
+        }
+      ],
+      "contributorIds": [
+        1,
+        2,
+        5
+      ]
+    }
+  ],
+  "galleryPhotos": [
+    {
+      "src": "/images/japanese-school.png",
+      "title": "Tawa di Lorong Kelas",
+      "date": "November 2025",
+      "albumId": "wisuda-angkatan-xxiv"
+    },
+    {
+      "src": "/images/sakura.png",
+      "title": "Kelopak Terakhir",
+      "date": "November 2025",
+      "albumId": "wisuda-angkatan-xxiv"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCGI54digqY7V9eiaeI81Um5YsLDoagPRTEjF5HuDrxMQj93qecsidfF8NKdP2daKsxN-_EQYltI3EEVGMzHqRkQwGbVX4b5GjPFh6wdmmwAQvPnrRXKzPJO_cbOzPwYIM6HhwXDuFA8Es_e_Xg5TmTJaCrWqQtr7tzYH0leoTgqp0Gn-x3mbX1Rv9adNEXj_izz3KDswEsepct7vPjdhQdgZ7ppHZr3ulDnU2bpRA",
+      "title": "Barisan Wisudawan",
+      "date": "November 2025",
+      "albumId": "wisuda-angkatan-xxiv"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg",
+      "title": "Sorak Kemenangan",
+      "date": "Oktober 2025",
+      "albumId": "class-meeting-sore-itu"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0gENNL8ON9Bu-TkO3ggZ8CcZWmmqppVcU5SUwEYdHGy5XCNxK8eeDF93viQw7I4BkqoH8dQ7lMJDauT2TiFzL9w608VS8ct1dMszfJ-IxHJ5ju-INgAajBB4-yvjdMuU7-15gmRYhwWzcfDgxPezxFDAxv7xKa_SEnowF_4DXJl01sFXmkDd6ATvB0Zntk0U-sTuLuXhi0RGwSfWNIzFsoZ-IJAlLzJkJnzf14-c",
+      "title": "Panggung Budaya",
+      "date": "Juli 2025",
+      "albumId": "pentas-seni-budaya"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-NaJV_WIMc-o-R7D3MNH5gE3iI2KvAKX1XOaiQmPFGb6FdmdiW0Ev_tpOWcPlpfKED0eaNnHxtAo1vSY7Xr6edXivDKf0oFvReMex3rFV8zczr5pPF94wkHOxOIYTqqr_aAMY6hvF28zo_5zDlnqkEZhO03v_hMAeRu8swqEzw2j60riHQ_8g6RS-G3YD_VpEvNFJdqw7u_hNEAKZwihpC2cD3eQZLzwQgIPGClM",
+      "title": "Malam Apresiasi",
+      "date": "Agustus 2025",
+      "albumId": "malam-penganugerahan"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+      "title": "Di Balik Layar Lab",
+      "date": "Mei 2025",
+      "albumId": "ujian-praktik-kejuruan"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+      "title": "Senyum Desa Sukamaju",
+      "date": "Juni 2025",
+      "albumId": "bakti-sosial-sukamaju"
+    }
+  ],
+  "signatures": [
+    {
+      "id": "seed-1",
+      "name": "Ibnu Thoriq Al Ghifari",
+      "classGroup": "R71",
+      "message": "Terima kasih sudah menjadi rumah selama tiga tahun. Sampai jumpa di halaman-halaman berikutnya, kawan.",
+      "dateLabel": "November 2025"
+    },
+    {
+      "id": "seed-2",
+      "name": "Fadilah Pasha Pra Dahlan",
+      "classGroup": "R71",
+      "message": "Untuk setiap tawa di lorong kelas dan setiap begadang sebelum ujian — semua itu layak diabadikan.",
+      "toStudentId": 4,
+      "toName": "Akmal Auzar",
+      "dateLabel": "November 2025"
+    },
+    {
+      "id": "seed-3",
+      "name": "Fikri A Kurniawan",
+      "classGroup": "R71",
+      "message": "Angkatan ini mengajarkan bahwa kenangan terbaik lahir dari hal-hal sederhana yang dilakukan bersama.",
+      "dateLabel": "Oktober 2025"
+    },
+    {
+      "id": "seed-4",
+      "name": "Muhammad Priya",
+      "classGroup": "R71",
+      "message": "Semoga kelopak sakura yang jatuh hari ini tumbuh jadi awal yang lebih baik untuk kita semua.",
+      "toStudentId": 1,
+      "toName": "Ibnu Thoriq Al Ghifari",
+      "dateLabel": "Oktober 2025"
+    },
+    {
+      "id": "seed-5",
+      "name": "Akmal Auzar",
+      "classGroup": "R71",
+      "message": "Ichigo ichie — satu pertemuan yang tak terulang. Terima kasih sudah mengisi halaman ini dengan cerita.",
+      "dateLabel": "September 2025"
+    },
+    {
+      "id": "seed-6",
+      "name": "Panitia Buku Tahunan",
+      "classGroup": "XXIV",
+      "message": "Halaman ini terbuka untuk semua kawan seangkatan. Tinggalkan jejakmu sebelum halaman kenangan ditutup.",
+      "dateLabel": "September 2025"
+    }
+  ],
+  "initialFiles": [
+    {
+      "id": "file-avatar",
+      "name": "Foto-Profil-Ibnu.jpg",
+      "category": "Foto",
+      "kind": "image",
+      "sizeBytes": 2400000,
+      "date": "12 Nov 2025",
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ"
+    },
+    {
+      "id": "file-cover",
+      "name": "Sampul-Profil-Sekolah.png",
+      "category": "Foto",
+      "kind": "image",
+      "sizeBytes": 1450000,
+      "date": "12 Nov 2025",
+      "src": "/images/japanese-school.png"
+    },
+    {
+      "id": "file-wisuda",
+      "name": "Momen-Wisuda-XXIV.png",
+      "category": "Foto",
+      "kind": "image",
+      "sizeBytes": 3100000,
+      "date": "23 Nov 2025",
+      "src": "/images/sakura.png"
+    },
+    {
+      "id": "file-classmeeting",
+      "name": "Class-Meeting-Sore-Itu.jpg",
+      "category": "Foto",
+      "kind": "image",
+      "sizeBytes": 1150000,
+      "date": "19 Okt 2025",
+      "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDjxIUBEIjIYg7oFZ8Y2lCjOXU3AqvmB0dIceHvmhGFTHceQLQQw_syqSz4Xmf41OkH57UaT43B0IapQsAP_f0v8RJIknVXpLKIawj06yyaNqHrPc2VsEhwqRFFzxxhKN-nCWQlUvxbBve_V5NPBMspVWG376ksts5bN26Es4mjTS-uv9SQyacu14E9uLB3q2yEUPpnFU58Ve9TpVNNJX9A8UuocPGv0lAzgHHsgQg"
+    },
+    {
+      "id": "file-roster",
+      "name": "Daftar-Nama-Angkatan-XXIV.csv",
+      "category": "Dokumen",
+      "kind": "document",
+      "sizeBytes": 18400,
+      "date": "5 Nov 2025",
+      "src": "data:text/csv;charset=utf-8,Nama%2CNISN%2CKelas%2CJurusan%0AIbnu%20Thoriq%20Al%20Ghifari%2C202343502006%2CR71%2CTeknik%20Informatika%0AFadilah%20Pasha%20Pra%20Dahlan%2C202343502007%2CR71%2CTeknik%20Informatika%0AFikri%20A%20Kurniawan%2C202343502008%2CR71%2CTeknik%20Informatika%0AAkmal%20Auzar%2C202343502009%2CR71%2CTeknik%20Informatika%0AMuhammad%20Priya%2C202343502010%2CR71%2CTeknik%20Informatika"
+    },
+    {
+      "id": "file-notes",
+      "name": "Catatan-Kurasi-Album.txt",
+      "category": "Dokumen",
+      "kind": "document",
+      "sizeBytes": 4200,
+      "date": "2 Nov 2025",
+      "src": "data:text/plain;charset=utf-8,CATATAN%20KURASI%20ALBUM%20ANGKATAN%20XXIV%0A----------------------------------%0A%0A1.%20Pastikan%20setiap%20album%20memiliki%20foto%20sampul%20beresolusi%20tinggi.%0A2.%20Gunakan%20kategori%20yang%20sesuai%3A%20Wisuda%2C%20Perjalanan%2C%20Olahraga%2C%0A%20%20%20Seni%2C%20Akademik%2C%20atau%20Sosial.%0A3.%20Jangan%20unggah%20foto%20yang%20belum%20mendapat%20izin%20dari%20pemiliknya.%0A4.%20Simpan%20nama%20file%20dengan%20format%3A%20Kegiatan_Tanggal_Fotografer.%0A5.%20Hubungi%20panitia%20bila%20menemukan%20duplikasi%20album.%0A%0ATerima%20kasih%20telah%20menjaga%20kenangan%20angkatan%20tetap%20rapi."
+    }
+  ],
+  "activities": [
+    {
+      "id": "activity-profile",
+      "kind": "student",
+      "title": "Profil diperbarui",
+      "detail": "Akmal Auzar memperbarui kutipan kelulusan dan foto profil.",
+      "time": "12 menit lalu"
+    },
+    {
+      "id": "activity-album",
+      "kind": "album",
+      "title": "Album baru ditambahkan",
+      "detail": "Wisuda Angkatan XXIV siap dipublikasikan ke halaman album.",
+      "time": "48 menit lalu"
+    },
+    {
+      "id": "activity-upload",
+      "kind": "upload",
+      "title": "Berkas diunggah",
+      "detail": "24 foto Study Tour Bangka diunggah oleh Fadilah Pasha.",
+      "time": "2 jam lalu"
+    },
+    {
+      "id": "activity-review",
+      "kind": "review",
+      "title": "Konten menunggu review",
+      "detail": "Satu profil siswa belum diverifikasi oleh panitia.",
+      "time": "3 jam lalu"
+    },
+    {
+      "id": "activity-featured",
+      "kind": "album",
+      "title": "Album pilihan diperbarui",
+      "detail": "Class Meeting Sore Itu dijadikan album unggulan angkatan.",
+      "time": "Kemarin"
+    }
+  ],
+  "mediaStorage": {
+    "usedMb": 6240,
+    "quotaMb": 20480,
+    "photoMb": 4980,
+    "coverMb": 860,
+    "documentMb": 400
+  },
+  "demoProfile": {
+    "name": "Ibnu Thoriq Al Ghifari",
+    "nisn": "202343502006",
+    "classGroup": "R71",
+    "major": "Teknik Informatika",
+    "role": "Web Developer | UI / UX Designer ",
+    "quote": "“Melangkah maju seperti kelopak bunga yang menari bersama angin; setiap detik perpisahan adalah bibit permulaan.”",
+    "instagram": "@ibnu.thoriq",
+    "email": "ibnu.thoriq@nexorika.sch.id",
+    "portfolio": "",
+    "location": "Pangkalpinang, Bangka Belitung",
+    "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuA-0UDMz8GeXnMj_v4SbtRROVOMu6OORSfukqCVn6y0waQAuTkcJCORFkRq_Nx3rfJDn5I_TvXLQZPhT4QiFCcxLWzVNO9JT7HfnlHukqrnGEc2Da_u5W4NxwHn4QDWRPsaBWzYl2lAMIgq9wlNAEi8HqrJJFFBzdKuJ5lyA43mh7LnOWfe0ND7brFoTo91uleuPMyFdGSXM0NY1Gac_KBakJgGXfLzcSyd_GcTnVQ",
+    "cover": "/images/japanese-school.png"
+  },
+  "adminStudents": [
+    {
+      "nisn": "202343502006",
+      "verification": "verified"
+    },
+    {
+      "nisn": "202343502007",
+      "verification": "verified"
+    },
+    {
+      "nisn": "202343502008",
+      "verification": "verified"
+    },
+    {
+      "nisn": "202343502009",
+      "verification": "verified"
+    },
+    {
+      "nisn": "202343502010",
+      "verification": "pending"
+    }
+  ],
+  "adminAlbums": [
+    {
+      "id": "wisuda-angkatan-xxiv",
+      "status": "published",
+      "featured": true
+    },
+    {
+      "id": "class-meeting-sore-itu",
+      "status": "published",
+      "featured": false
+    },
+    {
+      "id": "study-tour-bangka",
+      "status": "published",
+      "featured": false
+    },
+    {
+      "id": "malam-penganugerahan",
+      "status": "draft",
+      "featured": false
+    },
+    {
+      "id": "pentas-seni-budaya",
+      "status": "published",
+      "featured": false
+    },
+    {
+      "id": "bakti-sosial-sukamaju",
+      "status": "published",
+      "featured": false
+    },
+    {
+      "id": "ujian-praktik-kejuruan",
+      "status": "draft",
+      "featured": false
+    },
+    {
+      "id": "makrab-inagurasi",
+      "status": "published",
+      "featured": false
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  SISWA
+  ADMIN
+}
+
+enum VerificationStatus {
+  VERIFIED
+  PENDING
+}
+
+enum AlbumStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// Cerminan akun Supabase Auth. `id` sama dengan auth.users.id.
+/// Password hanya dikelola Supabase Auth, tidak disimpan di sini.
+model User {
+  id        String   @id
+  email     String   @unique
+  name      String?
+  role      Role     @default(SISWA)
+  student   Student?
+  signatures Signature[]
+  auditLogs  AuditLog[]
+  inviteCodes InviteCode[] @relation("InviteUsedBy")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("users")
+}
+
+model Student {
+  id           String             @id @default(uuid())
+  nisn         String             @unique
+  name         String
+  classGroup   String             @map("class_group")
+  major        String
+  roleTitle    String             @map("role")
+  quote        String             @db.Text
+  imageUrl     String             @map("image_url")
+  coverUrl     String?            @map("cover_url")
+  avatarPosY   Int                @default(50) @map("avatar_pos_y")
+  coverPosY    Int                @default(50) @map("cover_pos_y")
+  instagramUrl String?            @map("instagram_url")
+  portfolioUrl String?            @map("portfolio_url")
+  email        String?
+  location     String?
+  verification VerificationStatus @default(PENDING)
+
+  authUserId String? @unique @map("auth_user_id")
+  user       User?   @relation(fields: [authUserId], references: [id], onDelete: SetNull)
+
+  privacy           PrivacySettings?
+  signatures        Signature[]        @relation("SignatureTarget")
+  managedFiles      ManagedFile[]
+  albumContributions AlbumContributor[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([verification])
+  @@index([classGroup])
+  @@map("students")
+}
+
+model PrivacySettings {
+  id              String  @id @default(uuid())
+  studentId       String  @unique @map("student_id")
+  student         Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  publicProfile   Boolean @default(true) @map("public_profile")
+  signatures      Boolean @default(true)
+  downloads       Boolean @default(false)
+  notifications   Boolean @default(true)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("privacy_settings")
+}
+
+model InviteCode {
+  id          String    @id @default(uuid())
+  codeHash    String    @unique @map("code_hash")
+  usedByUserId String?  @map("used_by_user_id")
+  usedByUser  User?     @relation("InviteUsedBy", fields: [usedByUserId], references: [id], onDelete: SetNull)
+  usedAt      DateTime? @map("used_at") @db.Timestamptz(6)
+  expiresAt   DateTime? @map("expires_at") @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("invite_codes")
+}
+
+model Album {
+  id          String      @id @default(uuid())
+  slug        String      @unique
+  title       String
+  jp          String
+  category    String
+  date        DateTime    @db.Date
+  location    String
+  description String      @db.Text
+  coverUrl    String      @map("cover_url")
+  status      AlbumStatus @default(DRAFT)
+  featured    Boolean     @default(false)
+  photos      AlbumPhoto[]
+  contributors AlbumContributor[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([status, featured])
+  @@index([date(sort: Desc)])
+  @@map("albums")
+}
+
+model AlbumPhoto {
+  id        String   @id @default(uuid())
+  albumId   String   @map("album_id")
+  album     Album    @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  url       String   @db.Text
+  caption   String   @default("")
+  sortOrder Int      @default(0) @map("sort_order")
+  isGallery Boolean  @default(false) @map("is_gallery")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([albumId, sortOrder])
+  @@map("album_photos")
+}
+
+model AlbumContributor {
+  albumId   String @map("album_id")
+  album     Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  studentId String @map("student_id")
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([albumId, studentId])
+  @@map("album_contributors")
+}
+
+model Signature {
+  id              String   @id @default(uuid())
+  name            String
+  classGroup      String   @map("class_group")
+  message         String   @db.Text
+  targetStudentId String?  @map("target_student_id")
+  targetStudent   Student? @relation("SignatureTarget", fields: [targetStudentId], references: [id], onDelete: SetNull)
+  userId          String?  @map("user_id")
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([targetStudentId, createdAt(sort: Desc)])
+  @@map("signatures")
+}
+
+model ManagedFile {
+  id             String   @id @default(uuid())
+  ownerStudentId String?  @map("owner_student_id")
+  ownerStudent   Student? @relation(fields: [ownerStudentId], references: [id], onDelete: Cascade)
+  name           String
+  category       String
+  kind           String
+  sizeBytes      Int      @map("size_bytes")
+  url            String   @db.Text
+  storageKey     String?  @map("storage_key")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([ownerStudentId])
+  @@map("managed_files")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  kind        String
+  title       String
+  detail      String   @db.Text
+  actorUserId String?  @map("actor_user_id")
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model AppSetting {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("app_settings")
+}

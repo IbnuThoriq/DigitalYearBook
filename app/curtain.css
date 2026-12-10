@@ -1,0 +1,461 @@
+/* ============================================================
+   Curtain Page Transition — Nexorika Yearbook
+   Shoji-inspired vertical panels that sweep across the viewport
+   on every internal navigation.
+   ============================================================ */
+
+.nx-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  contain: layout paint;
+  background: transparent;
+}
+
+.nx-curtain[data-phase="closing"],
+.nx-curtain[data-phase="closed"],
+.nx-curtain[data-phase="opening"] {
+  visibility: visible;
+}
+
+/* Block interaction only while the curtain is (or is about to be) fully closed. */
+.nx-curtain[data-phase="closing"],
+.nx-curtain[data-phase="closed"] {
+  pointer-events: auto;
+}
+
+/* ---------------- Panels ---------------- */
+
+.nx-curtain__panels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.nx-curtain__panel {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  transform: translate3d(0, -101%, 0);
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: var(--nx-delay, 0ms);
+  will-change: transform;
+  background: linear-gradient(
+    180deg,
+    #170d16 0%,
+    #24111e 38%,
+    #301622 76%,
+    #3a1a29 100%
+  );
+  box-shadow: inset -1px 0 0 rgba(255, 203, 221, 0.07);
+}
+
+/* Overlap by a hairline so sub-pixel rounding never shows a bright seam. */
+.nx-curtain__panel + .nx-curtain__panel {
+  margin-left: -1px;
+}
+
+.nx-curtain__panel:nth-child(even) {
+  background: linear-gradient(
+    180deg,
+    #1b0e18 0%,
+    #281320 40%,
+    #331825 78%,
+    #3d1b2b 100%
+  );
+}
+
+/* Woven pleats / washi grain */
+.nx-curtain__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 17px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.2) 0 11px,
+      transparent 11px 34px
+    );
+  opacity: 0.75;
+}
+
+/* Gilded hem at the leading edge */
+.nx-curtain__panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 172, 203, 0.65),
+    transparent
+  );
+  opacity: 0.55;
+}
+
+.nx-curtain[data-phase="closing"] .nx-curtain__panel,
+.nx-curtain[data-phase="closed"] .nx-curtain__panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.nx-curtain[data-phase="opening"] .nx-curtain__panel {
+  transform: translate3d(0, 101%, 0);
+  transition-duration: 560ms;
+}
+
+.nx-curtain[data-phase="idle"] .nx-curtain__panel {
+  transform: translate3d(0, -101%, 0);
+  transition: none;
+}
+
+/* Instant cover (used for back/forward and programmatic navigation) */
+.nx-curtain[data-instant="true"] .nx-curtain__panel {
+  transition: none;
+}
+
+/* ---------------- Texture & light ---------------- */
+
+.nx-curtain__texture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(
+      circle at 50% 118%,
+      transparent 26px,
+      rgba(255, 220, 233, 0.09) 27px,
+      rgba(255, 220, 233, 0.09) 28px,
+      transparent 29px
+    ),
+    radial-gradient(
+      circle at 50% 118%,
+      transparent 38px,
+      rgba(255, 220, 233, 0.06) 39px,
+      rgba(255, 220, 233, 0.06) 40px,
+      transparent 41px
+    );
+  background-size: 64px 32px;
+}
+
+.nx-curtain__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 46% 42% at 50% 48%,
+      rgba(183, 77, 115, 0.28),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 85% 55% at 50% 108%,
+      rgba(10, 4, 9, 0.55),
+      transparent 70%
+    );
+}
+
+/* ---------------- Sakura petals ---------------- */
+
+.nx-curtain__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nx-curtain__petal {
+  position: absolute;
+  top: -8%;
+  display: block;
+  border-radius: 62% 38% 66% 34%;
+  background: linear-gradient(135deg, #ffe1eb, #f4a6c1 55%, #d96b96);
+  box-shadow: 0 0 9px rgba(247, 168, 196, 0.45);
+  opacity: 0.7;
+  animation-name: nx-curtain-petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes nx-curtain-petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--nx-drift, 80px), 112vh, 0) rotate(520deg);
+    opacity: 0;
+  }
+}
+
+/* ---------------- Centre content ---------------- */
+
+.nx-curtain__meta {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 2rem;
+  text-align: center;
+  color: #fff6f8;
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 260ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nx-curtain[data-phase="closing"] .nx-curtain__meta,
+.nx-curtain[data-phase="closed"] .nx-curtain__meta {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 170ms, 120ms;
+}
+
+.nx-curtain[data-phase="opening"] .nx-curtain__meta {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.99);
+  transition-duration: 220ms, 420ms;
+  transition-delay: 40ms, 0ms;
+}
+
+.nx-curtain__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.nx-curtain__seal {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 190, 212, 0.45);
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 205, 223, 0.22),
+      transparent 70%
+    ),
+    rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 5px rgba(255, 176, 203, 0.07),
+    0 0 32px rgba(255, 143, 181, 0.28),
+    inset 0 0 18px rgba(255, 175, 202, 0.18);
+  font-family: var(--font-mincho), "Shippori Mincho", serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #ffd6e2;
+}
+
+.nx-curtain__brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.nx-curtain__wordmark {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  line-height: 1;
+  color: #fff7f9;
+  text-indent: 0.44em;
+}
+
+.nx-curtain__submark {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  line-height: 1;
+  color: rgba(255, 209, 225, 0.55);
+  text-indent: 0.38em;
+}
+
+.nx-curtain__rule {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 1.65rem 0 1.35rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 176, 203, 0.8),
+    transparent
+  );
+}
+
+.nx-curtain__label {
+  margin: 0;
+  font-family: var(--font-mincho), "Shippori Mincho", serif;
+  font-size: clamp(1.35rem, 3.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  color: #fff8fa;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.nx-curtain__note {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 209, 225, 0.62);
+}
+
+.nx-curtain__loader {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 2px;
+  margin-top: 1.85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nx-curtain__loader > span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffc4d7 35%,
+    #ffffff 50%,
+    #ffc4d7 65%,
+    transparent
+  );
+  animation: nx-curtain-sweep 1.15s ease-in-out infinite;
+}
+
+@keyframes nx-curtain-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+/* ---------------- Small screens ---------------- */
+
+@media (max-width: 640px) {
+  .nx-curtain__brand {
+    gap: 0.75rem;
+  }
+
+  .nx-curtain__seal {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+  }
+
+  .nx-curtain__wordmark {
+    font-size: 0.8rem;
+    letter-spacing: 0.36em;
+    text-indent: 0.36em;
+  }
+
+  .nx-curtain__submark {
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+}
+
+/* ---------------- Reduced motion ---------------- */
+
+/* Lightweight variant: instead of the shoji sweep, a short, calm fade veil
+   still confirms every page change. The global reduced-motion rule in
+   globals.css zeroes out transition durations, hence the !important values. */
+@media (prefers-reduced-motion: reduce) {
+  .nx-curtain {
+    background: #1a0d15;
+    opacity: 0;
+    transition: opacity 220ms ease !important;
+  }
+
+  .nx-curtain[data-phase="closing"],
+  .nx-curtain[data-phase="closed"] {
+    opacity: 1;
+    transition-duration: 220ms !important;
+  }
+
+  .nx-curtain[data-phase="opening"] {
+    opacity: 0;
+    transition-duration: 200ms !important;
+  }
+
+  .nx-curtain[data-phase="idle"] {
+    opacity: 0;
+    transition: none !important;
+  }
+
+  /* Panels stand still and fill the frame; the veil does the animating. */
+  .nx-curtain .nx-curtain__panel,
+  .nx-curtain[data-phase="closing"] .nx-curtain__panel,
+  .nx-curtain[data-phase="closed"] .nx-curtain__panel,
+  .nx-curtain[data-phase="opening"] .nx-curtain__panel,
+  .nx-curtain[data-phase="idle"] .nx-curtain__panel {
+    transform: translate3d(0, 0, 0) !important;
+    transition: none !important;
+  }
+
+  /* Petals are pure motion — keep the veil still. */
+  .nx-curtain .nx-curtain__petals {
+    display: none !important;
+  }
+
+  /* Centre content holds steady while the whole veil fades. */
+  .nx-curtain .nx-curtain__meta,
+  .nx-curtain[data-phase="closing"] .nx-curtain__meta,
+  .nx-curtain[data-phase="closed"] .nx-curtain__meta,
+  .nx-curtain[data-phase="opening"] .nx-curtain__meta {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+
+  .nx-curtain .nx-curtain__loader > span {
+    animation: none !important;
+    transform: none;
+    opacity: 0.7;
+  }
+}

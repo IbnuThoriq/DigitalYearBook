@@ -12,6 +12,10 @@ import type {
 } from "./action-types";
 import { prisma } from "./db";
 import { createAdminClient } from "./supabase/admin";
+import {
+  removeStorageKeys,
+  removeStorageUrls,
+} from "./storage-cleanup";
 import type { SignatureEntryView } from "./yearbook";
 import { SIGNATURE_MAX_LENGTH, SIGNATURE_MIN_LENGTH } from "./yearbook";
 
@@ -21,6 +25,33 @@ function message(error: unknown, fallback: string) {
 
 function clampPercent(value: number) {
   return Math.min(100, Math.max(0, Math.round(value)));
+}
+
+async function cleanupUnusedStudentImages(
+  urls: Array<string | null | undefined>,
+) {
+  const clean: string[] = [];
+  for (const url of [...new Set(urls.filter(Boolean))] as string[]) {
+    const used = await prisma.student.count({
+      where: { OR: [{ imageUrl: url }, { coverUrl: url }] },
+    });
+    if (used === 0) clean.push(url);
+  }
+  await removeStorageUrls(clean);
+}
+
+async function cleanupUnusedAlbumImages(
+  urls: Array<string | null | undefined>,
+) {
+  const clean: string[] = [];
+  for (const url of [...new Set(urls.filter(Boolean))] as string[]) {
+    const [covers, photos] = await Promise.all([
+      prisma.album.count({ where: { coverUrl: url } }),
+      prisma.albumPhoto.count({ where: { url } }),
+    ]);
+    if (covers + photos === 0) clean.push(url);
+  }
+  await removeStorageUrls(clean);
 }
 
 function toInstagramUrl(handle: string) {
@@ -132,7 +163,7 @@ export async function updateStudentAction(
     await requireAdmin();
     const existing = await prisma.student.findUnique({
       where: { id },
-      select: { nisn: true },
+      select: { nisn: true, imageUrl: true },
     });
     const newNisn = input.nisn.trim();
     await prisma.student.update({
@@ -158,6 +189,9 @@ export async function updateStudentAction(
     }
     updateTag("albums");
     updateTag("signatures");
+    if (existing?.imageUrl && existing.imageUrl !== input.image) {
+      await cleanupUnusedStudentImages([existing.imageUrl]);
+    }
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal memperbarui siswa.") };
@@ -195,7 +229,7 @@ export async function deleteStudentAction(id: string): Promise<ActionResult> {
     await requireAdmin();
     const existing = await prisma.student.findUnique({
       where: { id },
-      select: { nisn: true },
+      select: { nisn: true, imageUrl: true, coverUrl: true },
     });
     await prisma.student.delete({ where: { id } });
     updateTag("students");
@@ -204,6 +238,10 @@ export async function deleteStudentAction(id: string): Promise<ActionResult> {
     }
     updateTag("albums");
     updateTag("signatures");
+    await cleanupUnusedStudentImages([
+      existing?.imageUrl,
+      existing?.coverUrl,
+    ]);
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menghapus siswa.") };
@@ -281,6 +319,13 @@ export async function updateAlbumAction(
 ): Promise<ActionResult> {
   try {
     await requireAdmin();
+    const existing = await prisma.album.findUnique({
+      where: { slug },
+      select: {
+        coverUrl: true,
+        photos: { select: { url: true } },
+      },
+    });
     await prisma.$transaction(async (tx) => {
       const album = await tx.album.update({
         where: { slug },
@@ -327,6 +372,15 @@ export async function updateAlbumAction(
     });
     updateTag("albums");
     updateTag(`album-${slug}`);
+    const newUrls = new Set([
+      input.cover,
+      ...input.photos.map((photo) => photo.url),
+    ]);
+    const replaced = [
+      existing?.coverUrl,
+      ...(existing?.photos.map((photo) => photo.url) ?? []),
+    ].filter((url): url is string => Boolean(url && !newUrls.has(url)));
+    await cleanupUnusedAlbumImages(replaced);
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal memperbarui album.") };
@@ -367,8 +421,19 @@ export async function setAlbumFeaturedAction(
 export async function deleteAlbumAction(slug: string): Promise<ActionResult> {
   try {
     await requireAdmin();
+    const existing = await prisma.album.findUnique({
+      where: { slug },
+      select: {
+        coverUrl: true,
+        photos: { select: { url: true } },
+      },
+    });
     await prisma.album.delete({ where: { slug } });
     updateTag("albums");
+    await cleanupUnusedAlbumImages([
+      existing?.coverUrl,
+      ...(existing?.photos.map((photo) => photo.url) ?? []),
+    ]);
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menghapus album.") };
@@ -383,6 +448,10 @@ export async function saveProfileAction(
     const studentId = user.studentId;
     if (!studentId) return { ok: false, error: "Profil siswa tidak ditemukan." };
 
+    const existing = await prisma.student.findUnique({
+      where: { id: studentId },
+      select: { imageUrl: true, coverUrl: true },
+    });
     await prisma.student.update({
       where: { id: studentId },
       data: {
@@ -419,6 +488,12 @@ export async function saveProfileAction(
     updateTag(`student-${input.nisn.trim()}`);
     updateTag("albums");
     updateTag("signatures");
+    await cleanupUnusedStudentImages([
+      existing?.imageUrl !== input.avatar ? existing?.imageUrl : null,
+      existing?.coverUrl !== (input.cover.trim() || null)
+        ? existing?.coverUrl
+        : null,
+    ]);
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menyimpan profil.") };
@@ -471,6 +546,7 @@ export async function addManagedFileAction(
     });
     return { ok: true };
   } catch (error) {
+    await removeStorageKeys("kelola-files", [input.storageKey]);
     return { ok: false, error: message(error, "Gagal menyimpan berkas.") };
   }
 }
@@ -484,6 +560,7 @@ export async function removeManagedFileAction(id: string): Promise<ActionResult>
     });
     if (!file) return { ok: false, error: "Berkas tidak ditemukan." };
     await prisma.managedFile.delete({ where: { id } });
+    await removeStorageKeys("kelola-files", [file.storageKey]);
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menghapus berkas.") };

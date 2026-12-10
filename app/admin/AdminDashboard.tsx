@@ -2916,7 +2916,7 @@ export default function AdminDashboard({
       return;
     }
     setStudents((current) => [
-      { id: `temp-${Date.now()}`, ...values },
+      { id: result.data?.id ?? `temp-${Date.now()}`, ...values },
       ...current,
     ]);
     notify(`Mahasiswa ${values.name} berhasil ditambahkan`);

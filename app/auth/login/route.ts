@@ -18,6 +18,7 @@ export async function POST(request: NextRequest) {
   const formData = await request.formData();
   const identity = String(formData.get("identity") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  const rememberMe = formData.get("rememberMe") === "on";
 
   if (!identity || !password) return fail("incomplete");
 
@@ -41,9 +42,17 @@ export async function POST(request: NextRequest) {
         return request.cookies.getAll();
       },
       setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
+        cookiesToSet.forEach(({ name, value, options }) => {
+          const cookieOptions = { ...options };
+          if (!rememberMe) {
+            // Tanpa centang "ingat akun": cookie sesi saja, hilang saat
+            // browser ditutup. Dengan centang: umur cookie dari Supabase
+            // dipertahankan.
+            delete cookieOptions.maxAge;
+            delete cookieOptions.expires;
+          }
+          response.cookies.set(name, value, cookieOptions);
+        });
       },
     },
   });

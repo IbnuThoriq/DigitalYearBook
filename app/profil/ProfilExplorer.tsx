@@ -8,8 +8,10 @@ import type { StudentSummary } from "@/lib/yearbook";
 
 export default function ProfilExplorer({
   students: STUDENTS_DATA,
+  verifiedPercent: verifiedPercentProp,
 }: {
   students: StudentSummary[];
+  verifiedPercent?: number;
 }) {
   const navigate = useCurtainNavigate();
   const [searchQuery, setSearchQuery] = useState("");
@@ -42,14 +44,17 @@ export default function ProfilExplorer({
   });
 
   const totalStudents = STUDENTS_DATA.length;
-  const verifiedPercent = totalStudents
-    ? Math.round(
-        (STUDENTS_DATA.filter((student) => student.verification === "verified")
-          .length /
-          totalStudents) *
-          100,
-      )
-    : 0;
+  const verifiedPercent =
+    verifiedPercentProp ??
+    (totalStudents
+      ? Math.round(
+          (STUDENTS_DATA.filter(
+            (student) => student.verification === "verified",
+          ).length /
+            totalStudents) *
+            100,
+        )
+      : 0);
   const majorOptions = [
     { key: "all", label: "Semua Jurusan", count: String(totalStudents) },
     ...Array.from(new Set(STUDENTS_DATA.map((student) => student.major))).map(

@@ -298,6 +298,14 @@ export async function getSignatures(): Promise<SignatureEntryView[]> {
   });
 }
 
+export async function getTotalStudentCount(): Promise<number> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('students')
+
+  return prisma.student.count();
+}
+
 export async function getBerandaData() {
   'use cache'
   cacheLife('hours')
@@ -310,7 +318,9 @@ export async function getBerandaData() {
       take: 3,
       select: studentSelect,
     }),
-    prisma.student.count({ where: { verification: "VERIFIED", ...publicStudentWhere } }),
+    // Total seluruh mahasiswa (termasuk pending/privat) sebagai penyebut
+    // persentase terkonfirmasi; verifiedCount di bawah tetap yang publik.
+    prisma.student.count(),
   ]);
 
   const [

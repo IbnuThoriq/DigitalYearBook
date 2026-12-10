@@ -306,6 +306,7 @@ function LoginContent() {
                   <label className="flex cursor-pointer items-center gap-2.5 pt-1">
                     <input
                       type="checkbox"
+                      name="rememberMe"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
                       className="h-4 w-4 cursor-pointer accent-[#b94f75]"

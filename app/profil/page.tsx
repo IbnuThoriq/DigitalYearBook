@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageBackground from "@/components/PageBackground";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { getStudents } from "@/lib/queries";
+import { getStudents, getTotalStudentCount } from "@/lib/queries";
 import ProfilExplorer from "./ProfilExplorer";
 
 export const metadata: Metadata = {
@@ -12,7 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default async function JelajahiProfilPage() {
-  const students = await getStudents();
+  const [students, totalAllStudents] = await Promise.all([
+    getStudents(),
+    getTotalStudentCount(),
+  ]);
+  const verifiedPercent = totalAllStudents
+    ? Math.round((students.length / totalAllStudents) * 100)
+    : 0;
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#170d16] font-body-md text-white antialiased">
@@ -22,7 +28,10 @@ export default async function JelajahiProfilPage() {
         <SiteHeader active="profil" theme="maroon" />
 
         <main className="flex-1 pt-20">
-          <ProfilExplorer students={students} />
+          <ProfilExplorer
+            students={students}
+            verifiedPercent={verifiedPercent}
+          />
         </main>
 
         <SiteFooter theme="maroon" />

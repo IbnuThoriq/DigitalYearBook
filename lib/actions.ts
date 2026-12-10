@@ -130,10 +130,10 @@ export async function submitSignatureAction(input: {
 
 export async function createStudentAction(
   input: StudentInput,
-): Promise<ActionResult> {
+): Promise<ActionResult<{ id: string }>> {
   try {
     await requireAdmin();
-    await prisma.student.create({
+    const created = await prisma.student.create({
       data: {
         nisn: input.nisn.trim(),
         name: input.name.trim(),
@@ -149,7 +149,7 @@ export async function createStudentAction(
       },
     });
     updateTag("students");
-    return { ok: true };
+    return { ok: true, data: { id: created.id } };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menambah siswa.") };
   }

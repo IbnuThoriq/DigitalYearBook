@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { AlbumStatus, VerificationStatus } from "@prisma/client";
 import type { User as SupabaseAuthUser } from "@supabase/supabase-js";
@@ -79,8 +78,6 @@ const supabaseAdmin = createAdminClient();
 const SISWA_PASSWORD = process.env.SEED_SISWA_PASSWORD ?? "siswa123";
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? "panitia@nexorika.sch.id";
 const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD ?? "admin123";
-const DEMO_INVITE_CODE = "NEXORIKA2025";
-
 async function findAuthUserByEmail(
   email: string,
 ): Promise<SupabaseAuthUser | null> {
@@ -430,17 +427,6 @@ async function main() {
       create: { key, value },
       update: { value },
     });
-  }
-
-  // --- Kode undangan demo (disimpan ter-hash) --------------------------------
-  const inviteCodeHash = createHash("sha256")
-    .update(DEMO_INVITE_CODE)
-    .digest("hex");
-  const existingInvite = await prisma.inviteCode.findUnique({
-    where: { codeHash: inviteCodeHash },
-  });
-  if (!existingInvite) {
-    await prisma.inviteCode.create({ data: { codeHash: inviteCodeHash } });
   }
 
   const counts = {

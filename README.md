@@ -1,6 +1,6 @@
 # Nexorika Digital Yearbook
 
-Buku tahunan digital Angkatan XXIV — katalog profil siswa, album & kegiatan,
+Buku tahunan digital Angkatan 2023 — katalog profil siswa, album & kegiatan,
 dan tanda tangan digital dalam satu aplikasi web.
 
 ## Teknologi

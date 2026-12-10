@@ -2,19 +2,19 @@ import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "./db";
 import { ALBUM_CATEGORIES } from "./yearbook";
 
-export type TimelineItem = {
+type TimelineItem = {
   year: string;
   title: string;
   text: string;
 };
 
-export type LecturerItem = {
+type LecturerItem = {
   name: string;
   role: string;
   imageUrl?: string;
 };
 
-export type SiteConfig = {
+type SiteConfig = {
   timeline: TimelineItem[];
   albumCategories: string[];
   lecturers: LecturerItem[];

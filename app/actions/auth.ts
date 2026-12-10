@@ -7,7 +7,7 @@ import { prisma } from "@/lib/db";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
-export type AuthState = {
+type AuthState = {
   error?: string;
   success?: string;
 };

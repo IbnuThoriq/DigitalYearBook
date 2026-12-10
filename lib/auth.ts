@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "./db";
 import { createClient } from "./supabase/server";
 
-export type SessionUser = {
+type SessionUser = {
   id: string;
   email: string;
   name: string | null;
@@ -29,7 +29,7 @@ export async function resolveEmail(
  * Sumber kebenaran peran ada di tabel `users` (bukan JWT), supaya perubahan
  * peran oleh panitia langsung berlaku dan tidak bisa dimanipulasi klien.
  */
-export async function getSessionUser(): Promise<SessionUser | null> {
+async function getSessionUser(): Promise<SessionUser | null> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -57,7 +57,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   };
 }
 
-export async function requireUser(): Promise<SessionUser> {
+async function requireUser(): Promise<SessionUser> {
   const user = await getSessionUser();
   if (!user) redirect("/?error=auth");
   return user;

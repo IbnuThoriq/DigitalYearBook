@@ -103,11 +103,11 @@ const shortDateFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: "UTC",
 });
 
-export function formatDisplayDate(date: Date) {
+function formatDisplayDate(date: Date) {
   return displayDateFormatter.format(date);
 }
 
-export function formatMonthYear(date: Date) {
+function formatMonthYear(date: Date) {
   return monthYearFormatter.format(date);
 }
 
@@ -345,7 +345,7 @@ export async function getBerandaData() {
   };
 }
 
-export type KelolaInitialData = {
+type KelolaInitialData = {
   profile: EditableProfile;
   files: ManagedFileItem[];
   privacy: PrivacySettingsData;
@@ -456,7 +456,7 @@ function relativeTimeLabel(date: Date) {
   return `${days} hari lalu`;
 }
 
-export type AdminInitialData = {
+type AdminInitialData = {
   students: AdminStudentView[];
   albums: AdminAlbumView[];
   activities: {

@@ -123,11 +123,16 @@ export async function updateStudentAction(
 ): Promise<ActionResult> {
   try {
     await requireAdmin();
+    const existing = await prisma.student.findUnique({
+      where: { id },
+      select: { nisn: true },
+    });
+    const newNisn = input.nisn.trim();
     await prisma.student.update({
       where: { id },
       data: {
         name: input.name.trim(),
-        nisn: input.nisn.trim(),
+        nisn: newNisn,
         classGroup: input.classGroup.trim(),
         major: input.major.trim(),
         roleTitle: input.role.trim(),
@@ -140,7 +145,12 @@ export async function updateStudentAction(
       },
     });
     updateTag("students");
-    updateTag(`student-${input.nisn}`);
+    updateTag(`student-${newNisn}`);
+    if (existing && existing.nisn !== newNisn) {
+      updateTag(`student-${existing.nisn}`);
+    }
+    updateTag("albums");
+    updateTag("signatures");
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal memperbarui siswa.") };
@@ -153,11 +163,20 @@ export async function setStudentVerificationAction(
 ): Promise<ActionResult> {
   try {
     await requireAdmin();
+    const existing = await prisma.student.findUnique({
+      where: { id },
+      select: { nisn: true },
+    });
     await prisma.student.update({
       where: { id },
       data: { verification: verified ? "VERIFIED" : "PENDING" },
     });
     updateTag("students");
+    if (existing) {
+      updateTag(`student-${existing.nisn}`);
+    }
+    updateTag("albums");
+    updateTag("signatures");
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal mengubah verifikasi.") };
@@ -167,8 +186,17 @@ export async function setStudentVerificationAction(
 export async function deleteStudentAction(id: string): Promise<ActionResult> {
   try {
     await requireAdmin();
+    const existing = await prisma.student.findUnique({
+      where: { id },
+      select: { nisn: true },
+    });
     await prisma.student.delete({ where: { id } });
     updateTag("students");
+    if (existing) {
+      updateTag(`student-${existing.nisn}`);
+    }
+    updateTag("albums");
+    updateTag("signatures");
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menghapus siswa.") };
@@ -381,7 +409,9 @@ export async function saveProfileAction(
       data: { name: input.name.trim(), email: newEmail },
     });
     updateTag("students");
-    updateTag(`student-${input.nisn}`);
+    updateTag(`student-${input.nisn.trim()}`);
+    updateTag("albums");
+    updateTag("signatures");
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menyimpan profil.") };

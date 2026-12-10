@@ -1,7 +1,7 @@
 import Image from "next/image";
 import SakuraPetals from "./SakuraPetals";
 
-export type PageBackgroundVariant = "fuji" | "maroon" | "washi";
+type PageBackgroundVariant = "fuji" | "maroon" | "washi";
 
 type PageBackgroundProps = {
   variant?: PageBackgroundVariant;

@@ -13,7 +13,7 @@ export type StudentSummary = {
   verification?: "verified" | "pending";
 };
 
-export type AlbumPhotoItem = {
+type AlbumPhotoItem = {
   src: string;
   caption: string;
 };

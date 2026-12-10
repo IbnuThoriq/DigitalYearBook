@@ -53,7 +53,14 @@ export async function submitSignatureAction(input: {
   try {
     const target = input.toStudentId
       ? await prisma.student.findFirst({
-          where: { id: input.toStudentId, verification: "VERIFIED" },
+          where: {
+            id: input.toStudentId,
+            verification: "VERIFIED",
+            OR: [
+              { privacy: { is: null } },
+              { privacy: { is: { publicProfile: true } } },
+            ],
+          },
           select: { id: true, nisn: true, name: true },
         })
       : null;
@@ -429,6 +436,16 @@ export async function savePrivacyAction(
       create: { studentId: user.studentId, ...input },
       update: input,
     });
+    const student = await prisma.student.findUnique({
+      where: { id: user.studentId },
+      select: { nisn: true },
+    });
+    updateTag("students");
+    if (student) {
+      updateTag(`student-${student.nisn}`);
+    }
+    updateTag("albums");
+    updateTag("signatures");
     return { ok: true };
   } catch (error) {
     return { ok: false, error: message(error, "Gagal menyimpan privasi.") };

@@ -65,6 +65,15 @@ const studentSelect = {
   verification: true,
 } as const;
 
+// Profil publik: mahasiswa tanpa baris privasi dianggap publik (default);
+// yang mematikan profil publiknya sendiri dilewati dari tampilan publik.
+const publicStudentWhere = {
+  OR: [
+    { privacy: { is: null } },
+    { privacy: { is: { publicProfile: true } } },
+  ],
+};
+
 function mapStudent(row: StudentRow): StudentSummary {
   return {
     id: row.id,
@@ -147,7 +156,7 @@ export async function getStudents(): Promise<StudentSummary[]> {
   cacheTag('students')
 
   const rows = await prisma.student.findMany({
-    where: { verification: "VERIFIED" },
+    where: { verification: "VERIFIED", ...publicStudentWhere },
     orderBy: { nisn: "asc" },
     select: studentSelect,
   });
@@ -163,7 +172,7 @@ export async function getStudentByNisn(
 
   // Hanya profil terverifikasi yang boleh tampil di katalog publik.
   const row = await prisma.student.findFirst({
-    where: { nisn, verification: "VERIFIED" },
+    where: { nisn, verification: "VERIFIED", ...publicStudentWhere },
     select: studentSelect,
   });
   return row ? mapStudent(row) : null;
@@ -194,7 +203,9 @@ export async function getAlbumBySlug(
     include: {
       photos: { orderBy: { sortOrder: "asc" }, select: { url: true, caption: true } },
       contributors: {
-        where: { student: { verification: "VERIFIED" } },
+        where: {
+          student: { verification: "VERIFIED", ...publicStudentWhere },
+        },
         include: { student: { select: studentSelect } },
       },
     },
@@ -259,19 +270,32 @@ export async function getSignatures(): Promise<SignatureEntryView[]> {
   const rows = await prisma.signature.findMany({
     orderBy: { createdAt: "desc" },
     include: {
-      targetStudent: { select: { id: true, nisn: true, name: true } },
+      targetStudent: {
+        select: {
+          id: true,
+          nisn: true,
+          name: true,
+          privacy: { select: { publicProfile: true } },
+        },
+      },
     },
   });
-  return rows.map((row) => ({
-    id: row.id,
-    name: row.name,
-    classGroup: row.classGroup,
-    message: row.message,
-    toStudentId: row.targetStudent?.id ?? undefined,
-    toName: row.targetStudent?.name ?? undefined,
-    targetNisn: row.targetStudent?.nisn ?? undefined,
-    dateLabel: displayDateFormatter.format(row.createdAt),
-  }));
+  return rows.map((row) => {
+    const target =
+      row.targetStudent?.privacy?.publicProfile === false
+        ? null
+        : row.targetStudent;
+    return {
+      id: row.id,
+      name: row.name,
+      classGroup: row.classGroup,
+      message: row.message,
+      toStudentId: target?.id ?? undefined,
+      toName: target?.name ?? undefined,
+      targetNisn: target?.nisn ?? undefined,
+      dateLabel: displayDateFormatter.format(row.createdAt),
+    };
+  });
 }
 
 export async function getBerandaData() {
@@ -281,12 +305,12 @@ export async function getBerandaData() {
 
   const [featuredStudents, allStudentsCount] = await Promise.all([
     prisma.student.findMany({
-      where: { verification: "VERIFIED" },
+      where: { verification: "VERIFIED", ...publicStudentWhere },
       orderBy: { nisn: "asc" },
       take: 3,
       select: studentSelect,
     }),
-    prisma.student.count({ where: { verification: "VERIFIED" } }),
+    prisma.student.count({ where: { verification: "VERIFIED", ...publicStudentWhere } }),
   ]);
 
   const [
@@ -298,7 +322,7 @@ export async function getBerandaData() {
     momentRows,
   ] = await Promise.all([
       prisma.student.findFirst({
-        where: { verification: "VERIFIED" },
+        where: { verification: "VERIFIED", ...publicStudentWhere },
         orderBy: { nisn: "asc" },
         skip: 3,
         select: studentSelect,
@@ -306,7 +330,7 @@ export async function getBerandaData() {
       prisma.album.count({ where: { status: "PUBLISHED" } }),
       prisma.albumPhoto.count({ where: { album: { status: "PUBLISHED" } } }),
       prisma.signature.count(),
-      prisma.student.count({ where: { verification: "VERIFIED" } }),
+      prisma.student.count({ where: { verification: "VERIFIED", ...publicStudentWhere } }),
       prisma.album.findMany({
         where: { status: "PUBLISHED" },
         orderBy: [{ featured: "desc" }, { date: "desc" }],

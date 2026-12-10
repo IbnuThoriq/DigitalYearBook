@@ -15,6 +15,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       orderBy: { date: "desc" },
     }),
     prisma.student.findMany({
+      where: {
+        verification: "VERIFIED",
+        OR: [
+          { privacy: { is: null } },
+          { privacy: { is: { publicProfile: true } } },
+        ],
+      },
       select: { nisn: true },
       orderBy: { nisn: "asc" },
     }),

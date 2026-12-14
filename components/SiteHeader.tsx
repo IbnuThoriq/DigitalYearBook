@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { logoutAction } from "@/app/actions/auth";
+import { createClient } from "@/lib/supabase/client";
 
 export type SiteTheme = "night" | "maroon" | "paper";
 
@@ -91,8 +93,37 @@ export default function SiteHeader({
   theme = "night",
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
   const avatar = "/images/japanese-school.png";
   const tone = THEMES[theme];
+
+  useEffect(() => {
+    let supabase: ReturnType<typeof createClient>;
+    try {
+      supabase = createClient();
+    } catch {
+      return;
+    }
+
+    let active = true;
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active) setLoggedIn(Boolean(data.session));
+      })
+      .catch(() => {});
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setLoggedIn(Boolean(session));
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   return (
     <header
@@ -154,6 +185,20 @@ export default function SiteHeader({
             R71 • 2023–2027
           </div>
 
+          {loggedIn ? (
+            <form action={logoutAction} className="hidden sm:block">
+              <button
+                type="submit"
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] transition-opacity hover:opacity-75 ${tone.chip}`}
+              >
+                <span className="material-symbols-outlined text-sm">
+                  logout
+                </span>
+                KELUAR
+              </button>
+            </form>
+          ) : null}
+
           <div className={`relative rounded-full p-0.5 ring-2 ring-offset-2 ${tone.ring}`}>
             <Image
               alt="Foto profil"
@@ -203,6 +248,19 @@ export default function SiteHeader({
                 </Link>
               );
             })}
+            {loggedIn ? (
+              <form action={logoutAction}>
+                <button
+                  type="submit"
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold ${tone.navIdle}`}
+                >
+                  Keluar
+                  <span className="material-symbols-outlined text-lg">
+                    logout
+                  </span>
+                </button>
+              </form>
+            ) : null}
           </div>
         </nav>
       ) : null}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MotionConfig } from "motion/react";
+import BacksoundPlayer from "@/components/BacksoundPlayer";
 import PageCurtain from "@/components/PageCurtain";
 import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
@@ -61,6 +62,7 @@ export default function RootLayout({
           <ScrollProgress />
           <PageCurtain>{children}</PageCurtain>
         </MotionConfig>
+        <BacksoundPlayer />
       </body>
     </html>
   );
